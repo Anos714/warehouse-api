@@ -162,7 +162,7 @@ class UnloadPalletView(APIView):
         loc_code = serializer.validated_data['location_code']
 
         with transaction.atomic():
-            location = Location.objects.select_for_update().select_related('current_pallet').filter(code=loc_code).first()
+            location = Location.objects.select_for_update().filter(code=loc_code).first()
             if location is None:
                 return Response(
                     {'detail': f'Location "{loc_code}" does not exist.'},
